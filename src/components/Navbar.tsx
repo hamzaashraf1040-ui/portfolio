@@ -55,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             <span className="font-serif italic text-2xl text-white tracking-wide group-hover:opacity-90 transition-opacity">
               {portfolioData.personal.name.split(' ')[0]}
             </span>
-            <span className="font-serif italic text-2xl text-gray-400 group-hover:text-gray-300 transition-colors tracking-wide">
+            <span className="font-serif italic text-2xl text-white tracking-wide group-hover:opacity-90 transition-colors tracking-wide">
               .dev
             </span>
           </button>
