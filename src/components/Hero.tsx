@@ -23,8 +23,15 @@ export const Hero: React.FC = () => {
   };
 
   const handleDownloadCV = () => {
-    // Smooth scroll to contact
-    scrollTo('contact');
+    // Opens the CV PDF for download - place your CV at /public/hamza-ashraf-cv.pdf
+    const cvUrl = '/hamza-ashraf-cv.pdf';
+    const link = document.createElement('a');
+    link.href = cvUrl;
+    link.download = 'Hamza-Ashraf-CV.pdf';
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const orbitingChips = [
@@ -55,7 +62,7 @@ export const Hero: React.FC = () => {
           {/* Eyebrow / Greeting */}
           <div className="hero-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs uppercase tracking-widest text-gray-300 font-mono">
+            <span className="text-xs uppercase tracking-widest text-gray-300 font-serif italic">
               {portfolioData.personal.heroGreeting}
             </span>
           </div>
@@ -119,7 +126,7 @@ export const Hero: React.FC = () => {
                 <FaLinkedinIn className="w-4 h-4" />
               </a>
             </div>
-            <span className="text-xs text-gray-400 font-mono ml-auto">
+            <span className="text-xs text-gray-400 font-sans ml-auto">
               Based in Egypt
             </span>
           </div>

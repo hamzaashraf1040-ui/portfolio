@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowUpRight, ExternalLink, Sparkles, CheckCircle2 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import { portfolioData, Project } from '../data/portfolioData';
 
 export const Projects: React.FC = () => {
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
-
   // Render stylized interactive mockup for each project
   const renderProjectVisual = (project: Project) => {
     switch (project.image) {

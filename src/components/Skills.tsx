@@ -11,7 +11,9 @@ import {
   SiMongodb, 
   SiGit, 
   SiGithub, 
-  SiPostman 
+  SiPostman,
+  SiVite,
+  SiMongoose
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 import { Sparkles, ArrowUpRight } from 'lucide-react';
@@ -38,9 +40,11 @@ export const Skills: React.FC = () => {
     { name: 'Express.js', category: 'Backend', icon: SiExpress, brandColor: '#000000', description: 'REST APIs & Middleware' },
     { name: 'REST APIs', category: 'Backend', icon: TbApi, brandColor: '#2563EB', description: 'Endpoints & JSON Data' },
     { name: 'MongoDB', category: 'Database', icon: SiMongodb, brandColor: '#47A248', description: 'NoSQL & Mongoose ODM' },
+    { name: 'Mongoose', category: 'Database', icon: SiMongoose, brandColor: '#880000', description: 'MongoDB ODM & Schemas' },
     { name: 'Git', category: 'Tools', icon: SiGit, brandColor: '#F05032', description: 'Version Control' },
     { name: 'GitHub', category: 'Tools', icon: SiGithub, brandColor: '#181717', description: 'Collaboration & Repos' },
     { name: 'Postman', category: 'Tools', icon: SiPostman, brandColor: '#FF6C37', description: 'API Testing & Docs' },
+    { name: 'Vite', category: 'Tools', icon: SiVite, brandColor: '#646CFF', description: 'Lightning-fast Build Tool' },
   ];
 
   const categories = ['All', 'Frontend', 'Backend', 'Database', 'Tools'];
