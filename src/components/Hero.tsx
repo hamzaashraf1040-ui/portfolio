@@ -67,13 +67,8 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Large Name — gradient shimmer */}
-          <h1 className="hero-name leading-[1.1] mb-3">
-            <span className="font-serif italic font-bold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight">
-              {portfolioData.personal.name.split(' ')[0]}
-            </span>
-            <span className="font-serif italic text-3xl sm:text-5xl lg:text-6xl text-gray-400 tracking-wide ml-2">
-              .dev
-            </span>
+          <h1 className="hero-name font-sans font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[1.1] mb-3">
+            <span className="gradient-text">{portfolioData.personal.name}</span>
           </h1>
 
           {/* Subtitle / Role */}
