@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-1 mb-4">
-                <span className="font-serif font-bold text-2xl text-white tracking-tight">
+                <span className="font-serif italic text-2xl text-white tracking-wide">
                   {portfolioData.personal.name.split(' ')[0]}
                 </span>
                 <span className="font-serif italic text-2xl text-white tracking-wide">
