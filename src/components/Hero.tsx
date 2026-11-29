@@ -60,8 +60,8 @@ export const Hero: React.FC = () => {
         {/* Left Column: Bio & Calls to Action */}
         <div className="lg:col-span-7 flex flex-col items-start text-left">
           {/* Eyebrow / Greeting */}
-          <div className="hero-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
-            <span className="text-xs uppercase tracking-widest text-gray-300 font-serif italic">
+          <div className="hero-eyebrow mb-4">
+            <span className="text-sm uppercase tracking-widest text-gray-400 font-serif italic">
               {portfolioData.personal.heroGreeting}
             </span>
           </div>
