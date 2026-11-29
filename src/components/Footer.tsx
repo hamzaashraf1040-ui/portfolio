@@ -107,10 +107,7 @@ export const Footer: React.FC = () => {
               </a>
             </div>
 
-            <div className="inline-flex items-center gap-2 mt-6 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-800/60 text-xs font-mono text-emerald-300 w-fit">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for opportunities</span>
-            </div>
+
           </div>
         </div>
 
