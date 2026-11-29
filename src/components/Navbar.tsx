@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             className="flex items-center gap-1 group text-left focus:outline-none"
             aria-label="Back to top"
           >
-            <span className="font-sans font-bold text-lg sm:text-xl text-white tracking-tight group-hover:opacity-90 transition-opacity">
+            <span className="font-serif italic text-2xl text-white tracking-wide group-hover:opacity-90 transition-opacity">
               {portfolioData.personal.name.split(' ')[0]}
             </span>
             <span className="font-serif italic text-2xl text-gray-400 group-hover:text-gray-300 transition-colors tracking-wide">
