@@ -21,7 +21,7 @@ export const Certifications: React.FC = () => {
               Learning that <span className="text-gray-400">builds.</span>
             </h2>
             <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed max-w-sm mb-6">
-              Professional training and accredited certifications that support my full-stack, frontend development, and modern engineering practices.
+              Professional training and accredited certifications that support my full-stack, back-end development, and modern engineering practices.
             </p>
 
           </div>
