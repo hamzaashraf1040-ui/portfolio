@@ -116,11 +116,7 @@ export const Footer: React.FC = () => {
           <div>
             © {new Date().getFullYear()} {portfolioData.personal.name}. All rights reserved.
           </div>
-          <div className="flex items-center gap-1 text-gray-400">
-            <span>Made with</span>
-            <span className="text-rose-400">♥</span>
-            <span>in Egypt</span>
-          </div>
+          
         </div>
       </div>
     </footer>
