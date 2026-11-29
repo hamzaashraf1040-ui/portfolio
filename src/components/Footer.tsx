@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
                 <span className="font-serif font-bold text-2xl text-white tracking-tight">
                   {portfolioData.personal.name.split(' ')[0]}
                 </span>
-                <span className="font-mono text-base text-gray-400">
+                <span className="font-serif italic text-2xl text-white tracking-wide">
                   .dev
                 </span>
               </div>
