@@ -125,9 +125,7 @@ export const Hero: React.FC = () => {
                 <FaLinkedinIn className="w-4 h-4" />
               </a>
             </div>
-            <span className="text-xs text-gray-400 font-sans ml-auto">
-              Based in Egypt
-            </span>
+          
           </div>
         </div>
 
