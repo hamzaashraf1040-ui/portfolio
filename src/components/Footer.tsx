@@ -72,7 +72,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Navigation */}
           <div className="md:col-span-3">
-            <p className="text-[11px] font-mono uppercase tracking-[0.15em] text-gray-500 mb-5">
+            <p className="text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-gray-400 mb-5">
               Navigation
             </p>
             <ul className="space-y-3">
@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Let's Connect */}
           <div className="md:col-span-4">
-            <p className="text-[11px] font-mono uppercase tracking-[0.15em] text-gray-500 mb-5">
+            <p className="text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-gray-400 mb-5">
               Let's Connect
             </p>
             <p className="text-sm text-gray-400 leading-relaxed mb-5">
