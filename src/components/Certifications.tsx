@@ -71,19 +71,19 @@ export const Certifications: React.FC = () => {
         </div>
 
         {/* Full-Width Black Banner */}
-        <div className="rounded-2xl bg-neutral-900 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-neutral-900 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="text-[10px] font-sans uppercase tracking-[0.12em] text-gray-400 block mb-1">
+            <span className="text-[11px] font-sans uppercase tracking-[0.12em] text-gray-400 block mb-2">
               Always learning
             </span>
-            <p className="font-serif font-semibold text-base sm:text-lg text-white leading-snug">
+            <p className="font-serif font-bold text-xl sm:text-2xl text-white leading-snug">
               Continuously developing my skills through practical training and real-world projects.
             </p>
           </div>
           <div className="shrink-0">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white text-black text-xs font-semibold hover:bg-gray-100 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-gray-100 transition-colors"
             >
               <span>Work with me</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
