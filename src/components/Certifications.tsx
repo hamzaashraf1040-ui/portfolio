@@ -21,7 +21,7 @@ export const Certifications: React.FC = () => {
               Learning that <span className="text-gray-400">builds.</span>
             </h2>
             <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed max-w-sm mb-6">
-              Accredited certifications that strengthen my core Back-End skills — Node.js, Express, MongoDB, and REST API design — alongside full-stack and modern web engineering practices.
+              Accredited certifications that strengthen my core Back-End skills — MongoDB, REST API design, and server-side architecture — alongside full-stack and modern web engineering practices.
             </p>
 
           </div>
