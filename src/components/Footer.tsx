@@ -112,7 +112,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar with Thin Divider */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-serif italic text-gray-500">
           <div>
             © {new Date().getFullYear()} {portfolioData.personal.name}. All rights reserved.
           </div>
