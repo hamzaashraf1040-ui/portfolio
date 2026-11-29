@@ -23,10 +23,7 @@ export const Certifications: React.FC = () => {
             <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed max-w-sm mb-6">
               Professional training and accredited certifications that support my full-stack, frontend development, and modern engineering practices.
             </p>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-xs font-mono text-gray-600">
-              <span>Verified Credentials</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            </div>
+
           </div>
 
           {/* Right Column: 2x2 Grid of Cards */}
