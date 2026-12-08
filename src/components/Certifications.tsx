@@ -14,7 +14,7 @@ export const Certifications: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-14">
 
           {/* Left Column */}
-          <div className="lg:col-span-5 flex flex-col items-start sticky top-28">
+          <div className="lg:col-span-5 flex flex-col items-start lg:sticky lg:top-28">
             <span className="text-xs font-sans uppercase tracking-[0.08em] text-gray-400 font-semibold mb-3">
               Certifications
             </span>
