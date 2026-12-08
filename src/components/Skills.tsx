@@ -17,41 +17,34 @@ import {
 } from 'react-icons/si';
 import { TbApi } from 'react-icons/tb';
 import { Sparkles, ArrowUpRight } from 'lucide-react';
+import { portfolioData } from '../data/portfolioData';
 
-interface TechItem {
-  name: string;
-  category: 'Frontend' | 'Backend' | 'Database' | 'Tools';
-  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
-  brandColor: string;
-  description: string;
-}
+const iconMap: Record<string, { icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; brandColor: string }> = {
+  SiAngular: { icon: SiAngular, brandColor: '#DD0031' },
+  SiTypescript: { icon: SiTypescript, brandColor: '#3178C6' },
+  SiJavascript: { icon: SiJavascript, brandColor: '#F7DF1E' },
+  SiBootstrap: { icon: SiBootstrap, brandColor: '#7952B3' },
+  SiHtml5: { icon: SiHtml5, brandColor: '#E34F26' },
+  SiCss: { icon: SiCss, brandColor: '#1572B6' },
+  SiNodedotjs: { icon: SiNodedotjs, brandColor: '#5FA04E' },
+  SiExpress: { icon: SiExpress, brandColor: '#000000' },
+  TbApi: { icon: TbApi, brandColor: '#2563EB' },
+  SiMongodb: { icon: SiMongodb, brandColor: '#47A248' },
+  SiMongoose: { icon: SiMongoose, brandColor: '#880000' },
+  SiGit: { icon: SiGit, brandColor: '#F05032' },
+  SiGithub: { icon: SiGithub, brandColor: '#181717' },
+  SiPostman: { icon: SiPostman, brandColor: '#FF6C37' },
+  SiVite: { icon: SiVite, brandColor: '#646CFF' },
+};
 
 export const Skills: React.FC = () => {
   const [filter, setFilter] = useState<string>('All');
 
-  const skillsList: TechItem[] = [
-    { name: 'Angular', category: 'Frontend', icon: SiAngular, brandColor: '#DD0031', description: 'SPAs & Reactive Forms' },
-    { name: 'TypeScript', category: 'Frontend', icon: SiTypescript, brandColor: '#3178C6', description: 'Type-Safe Architecture' },
-    { name: 'JavaScript', category: 'Frontend', icon: SiJavascript, brandColor: '#F7DF1E', description: 'ES6+ Modern Syntax' },
-    { name: 'Bootstrap', category: 'Frontend', icon: SiBootstrap, brandColor: '#7952B3', description: 'Responsive Framework' },
-    { name: 'HTML5', category: 'Frontend', icon: SiHtml5, brandColor: '#E34F26', description: 'Semantic Markup' },
-    { name: 'CSS', category: 'Frontend', icon: SiCss, brandColor: '#1572B6', description: 'Flexbox, Grid & Animation' },
-    { name: 'Node.js', category: 'Backend', icon: SiNodedotjs, brandColor: '#5FA04E', description: 'Server-side Runtime' },
-    { name: 'Express.js', category: 'Backend', icon: SiExpress, brandColor: '#000000', description: 'REST APIs & Middleware' },
-    { name: 'REST APIs', category: 'Backend', icon: TbApi, brandColor: '#2563EB', description: 'Endpoints & JSON Data' },
-    { name: 'MongoDB', category: 'Database', icon: SiMongodb, brandColor: '#47A248', description: 'NoSQL & Mongoose ODM' },
-    { name: 'Mongoose', category: 'Database', icon: SiMongoose, brandColor: '#880000', description: 'MongoDB ODM & Schemas' },
-    { name: 'Git', category: 'Tools', icon: SiGit, brandColor: '#F05032', description: 'Version Control' },
-    { name: 'GitHub', category: 'Tools', icon: SiGithub, brandColor: '#181717', description: 'Collaboration & Repos' },
-    { name: 'Postman', category: 'Tools', icon: SiPostman, brandColor: '#FF6C37', description: 'API Testing & Docs' },
-    { name: 'Vite', category: 'Tools', icon: SiVite, brandColor: '#646CFF', description: 'Lightning-fast Build Tool' },
-  ];
-
   const categories = ['All', 'Frontend', 'Backend', 'Database', 'Tools'];
 
   const filteredSkills = filter === 'All' 
-    ? skillsList 
-    : skillsList.filter(s => s.category === filter);
+    ? portfolioData.skills 
+    : portfolioData.skills.filter(s => s.category === filter);
 
   return (
     <section
@@ -94,20 +87,18 @@ export const Skills: React.FC = () => {
         {/* 3-Column / 4-Column Grid of Tech Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 mb-14">
           {filteredSkills.map((tech, idx) => {
-            const IconComp = tech.icon;
+            const mapped = iconMap[tech.iconName] || { icon: TbApi, brandColor: '#2563EB' };
+            const IconComp = mapped.icon;
             return (
               <div
                 key={idx}
                 className="spec-card p-5 sm:p-6 flex flex-col justify-between group cursor-default"
               >
-                {/* Top Row: Tech Logo + Category Tag */}
+                {/* Top Row: Tech Logo */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="skill-icon w-12 h-12 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center p-2.5 transition-transform group-hover:scale-110 shadow-xs">
-                    <IconComp className="w-full h-full" style={{ color: tech.brandColor }} />
+                    <IconComp className="w-full h-full" style={{ color: mapped.brandColor }} />
                   </div>
-                  <span className="text-[10px] font-sans uppercase tracking-[0.08em] text-gray-400 px-2 py-0.5 rounded bg-gray-100/70">
-                    Technology
-                  </span>
                 </div>
 
                 {/* Bottom Row: Name + Small Descriptor */}

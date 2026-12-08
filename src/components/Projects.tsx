@@ -1,9 +1,14 @@
-import React from 'react';
-import { ArrowUpRight, ExternalLink, Sparkles, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import { portfolioData, Project } from '../data/portfolioData';
 
 export const Projects: React.FC = () => {
+  const [openDetails, setOpenDetails] = useState<Record<string, boolean>>({});
+
+  const toggleDetails = (id: string) => {
+    setOpenDetails((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
   // Render stylized interactive mockup for each project
   const renderProjectVisual = (project: Project) => {
     switch (project.image) {
@@ -261,7 +266,7 @@ export const Projects: React.FC = () => {
                           rel="noreferrer"
                           className="px-4 py-2 rounded-full bg-black text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg hover:bg-neutral-800 transition-transform hover:scale-105"
                         >
-                          <span>Live View</span>
+                          <span>{project.liveLabel || 'Live View'}</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       </div>
@@ -274,13 +279,18 @@ export const Projects: React.FC = () => {
                       isEven ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    <div className="flex items-center gap-3 mb-2">
+                    <div className="flex flex-wrap items-center gap-2.5 mb-2">
                       <span className="font-mono text-2xl sm:text-3xl font-extrabold text-gray-300">
                         {project.index}
                       </span>
                       <span className="text-xs font-sans uppercase tracking-[0.08em] text-gray-400 px-2.5 py-0.5 rounded-full bg-gray-100">
                         {project.category}
                       </span>
+                      {project.badge && (
+                        <span className="text-[11px] font-mono text-neutral-800 px-2.5 py-0.5 rounded-full bg-gray-200/80 border border-gray-300/70 font-medium">
+                          {project.badge}
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="font-serif font-bold text-2xl sm:text-3xl text-neutral-900 mb-2 leading-tight">
@@ -291,9 +301,47 @@ export const Projects: React.FC = () => {
                       {project.tagline}
                     </p>
 
-                    <p className="font-serif text-sm text-gray-500 font-light leading-relaxed mb-6">
+                    <p className="font-serif text-sm text-gray-500 font-light leading-relaxed mb-4">
                       {project.description}
                     </p>
+
+                    {/* Collapsible Case-Study Details */}
+                    <div className="mb-5">
+                      <button
+                        type="button"
+                        onClick={() => toggleDetails(project.id)}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-700 hover:text-black transition-colors py-1 focus:outline-none"
+                        aria-expanded={!!openDetails[project.id]}
+                      >
+                        <span>Details</span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            openDetails[project.id] ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {openDetails[project.id] && (
+                        <div className="mt-2 p-4 rounded-xl bg-gray-50 border border-gray-200/80 space-y-2 text-xs font-serif text-gray-600 leading-relaxed">
+                          <div>
+                            <span className="font-sans font-semibold text-neutral-900">Problem: </span>
+                            <span>{project.details.problem}</span>
+                          </div>
+                          <div>
+                            <span className="font-sans font-semibold text-neutral-900">My role: </span>
+                            <span>{project.details.role}</span>
+                          </div>
+                          <div>
+                            <span className="font-sans font-semibold text-neutral-900">Key technical decision: </span>
+                            <span>{project.details.decision}</span>
+                          </div>
+                          <div>
+                            <span className="font-sans font-semibold text-neutral-900">Challenge & solution: </span>
+                            <span>{project.details.challenge}</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
 
                     {/* Highlights */}
                     <div className="space-y-1.5 mb-6">
@@ -325,7 +373,7 @@ export const Projects: React.FC = () => {
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-black transition-all hover:ring-2 hover:ring-black/20"
                       >
-                        <span>Live Demo</span>
+                        <span>{project.liveLabel || 'Live Demo'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
 

@@ -14,7 +14,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'certifications', label: 'Certifications' },
-    { id: 'experience', label: 'Experience' },
+    { id: 'experience', label: 'Training & Internships' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' },

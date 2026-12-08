@@ -1,8 +1,16 @@
 import React from 'react';
-import { Code, Sparkles, Compass } from 'lucide-react';
+import { Code, Sparkles, Compass, GraduationCap, ShieldCheck, Briefcase } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export const About: React.FC = () => {
+  const stats = [
+    { label: 'Projects', value: String(portfolioData.projects.length) },
+    { label: 'Technologies', value: String(portfolioData.skills.length) },
+    { label: 'Training Hours', value: '210' },
+  ];
+
+  const { availability, featureCards, focusBanner } = portfolioData.personal;
+
   return (
     <section
       id="about"
@@ -23,7 +31,7 @@ export const About: React.FC = () => {
 
         {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Narrative & Stats */}
+          {/* Left Column: Narrative, Stats & Availability */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <p className="font-serif text-base sm:text-lg text-gray-600 font-light leading-relaxed">
               {portfolioData.personal.aboutP1}
@@ -34,8 +42,8 @@ export const About: React.FC = () => {
             </p>
 
             {/* Stats Row */}
-            <div className="grid grid-cols-3 gap-4 pt-6 mt-4 border-t border-gray-200">
-              {portfolioData.personal.stats.map((stat, idx) => (
+            <div className="grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-gray-200">
+              {stats.map((stat, idx) => (
                 <div
                   key={idx}
                   className="spec-card p-5 text-center flex flex-col justify-center items-center"
@@ -44,10 +52,35 @@ export const About: React.FC = () => {
                     {stat.value}
                   </span>
                   <span className="text-xs font-serif font-light text-gray-500 uppercase tracking-wider">
-                    {stat.suffix ? stat.suffix : stat.label}
+                    {stat.label}
                   </span>
                 </div>
               ))}
+            </div>
+
+            {/* Scannable Personal & Availability Info */}
+            <div className="spec-card p-5 space-y-3">
+              <div className="flex items-start gap-3 text-xs sm:text-sm">
+                <GraduationCap className="w-4 h-4 text-neutral-700 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-sans font-semibold text-neutral-900">Education: </span>
+                  <span className="font-serif text-gray-600 font-light">{availability.education}</span>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 text-xs sm:text-sm">
+                <ShieldCheck className="w-4 h-4 text-neutral-700 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-sans font-semibold text-neutral-900">Military service: </span>
+                  <span className="font-serif text-gray-600 font-light">{availability.militaryService}</span>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 text-xs sm:text-sm">
+                <Briefcase className="w-4 h-4 text-neutral-700 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-sans font-semibold text-neutral-900">Open to: </span>
+                  <span className="font-serif text-gray-600 font-light">{availability.openTo}</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -60,10 +93,10 @@ export const About: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-serif font-bold text-base text-neutral-900 mb-1">
-                  Development
+                  {featureCards[0].title}
                 </h3>
                 <p className="font-serif text-xs text-gray-500 font-light leading-relaxed">
-                  React, Angular, Node.js, Express, MongoDB & TypeScript. Focused on responsive architectures and clean code.
+                  {featureCards[0].desc}
                 </p>
               </div>
             </div>
@@ -75,10 +108,10 @@ export const About: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-serif font-bold text-base text-neutral-900 mb-1">
-                  Continuous Learning
+                  {featureCards[1].title}
                 </h3>
                 <p className="font-serif text-xs text-gray-500 font-light leading-relaxed">
-                  Exploring Generative AI Agents, cloud infrastructure, and modern web application benchmarks.
+                  {featureCards[1].desc}
                 </p>
               </div>
             </div>
@@ -88,11 +121,11 @@ export const About: React.FC = () => {
               <div className="flex items-center gap-2 mb-3">
                 <Compass className="w-4 h-4 text-gray-400" />
                 <span className="text-[11px] font-sans uppercase tracking-[0.08em] text-gray-400">
-                  {portfolioData.personal.focusBanner.eyebrow}
+                  {focusBanner.eyebrow}
                 </span>
               </div>
               <p className="font-serif font-bold text-lg sm:text-xl text-white leading-snug">
-                {portfolioData.personal.focusBanner.heading}
+                {focusBanner.heading}
               </p>
             </div>
           </div>

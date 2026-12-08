@@ -28,9 +28,15 @@ export const Certifications: React.FC = () => {
             <div className="w-10 h-0.5 bg-gray-300 rounded-full" />
           </div>
 
-          {/* Right Column: 2×2 Grid */}
+          {/* Right Column: Dynamic Grid of Cards */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              className={`grid gap-4 ${
+                portfolioData.certifications.length === 1
+                  ? 'grid-cols-1 max-w-md mx-auto lg:mx-0'
+                  : 'grid-cols-1 sm:grid-cols-2'
+              }`}
+            >
               {portfolioData.certifications.map((cert) => (
                 <div
                   key={cert.id}
@@ -52,9 +58,14 @@ export const Certifications: React.FC = () => {
                     <h3 className="font-sans font-semibold text-sm text-neutral-900 mb-1 leading-snug">
                       {cert.title}
                     </h3>
-                    <p className="text-xs text-gray-400 mb-4">
+                    <p className="text-xs text-gray-400 mb-2">
                       {cert.issuer}
                     </p>
+                    {cert.duration && (
+                      <p className="text-[11px] font-mono text-gray-500 mb-4">
+                        {cert.duration}
+                      </p>
+                    )}
                   </div>
 
                   {/* Footer */}
@@ -125,9 +136,14 @@ export const Certifications: React.FC = () => {
             </div>
 
             <div className="py-2 mb-4">
-              <p className="text-xs font-mono text-gray-500 mb-2">
+              <p className="text-xs font-mono text-gray-500 mb-1">
                 ISSUED BY: <span className="text-neutral-900 font-semibold">{selectedCert.issuer}</span>
               </p>
+              {selectedCert.duration && (
+                <p className="text-xs font-mono text-gray-500 mb-2">
+                  DURATION: <span className="text-neutral-900 font-semibold">{selectedCert.duration}</span>
+                </p>
+              )}
               <p className="font-serif text-sm text-gray-600 font-light leading-relaxed mb-4">
                 {selectedCert.description}
               </p>

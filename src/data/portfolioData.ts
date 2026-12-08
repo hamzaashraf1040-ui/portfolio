@@ -1,3 +1,10 @@
+export interface ProjectDetails {
+  problem: string;
+  role: string;
+  decision: string;
+  challenge: string;
+}
+
 export interface Project {
   id: string;
   index: string;
@@ -7,9 +14,12 @@ export interface Project {
   tags: string[];
   githubUrl: string;
   liveUrl?: string;
+  liveLabel?: string;
+  badge?: string;
   image: string;
   highlights: string[];
   category: string;
+  details: ProjectDetails;
 }
 
 export interface Certification {
@@ -17,6 +27,7 @@ export interface Certification {
   title: string;
   issuer: string;
   year: string;
+  duration?: string;
   credentialUrl?: string;
   skills: string[];
   description: string;
@@ -37,6 +48,7 @@ export interface SkillItem {
   category: 'Frontend' | 'Backend' | 'Database' | 'Tools';
   proficiency?: string;
   iconName: string;
+  description: string;
 }
 
 export const portfolioData = {
@@ -48,7 +60,7 @@ export const portfolioData = {
     heroBio: "I build scalable back-end systems and modern web applications using Node.js, Express, MongoDB, Angular, TypeScript and CSS.",
     aboutHeading: "Turning ideas into digital experiences.",
     aboutP1: "I'm Hamza Ashraf, a current college student and Full-Stack / Back-End Developer who enjoys building modern, scalable, and user-friendly web applications.",
-    aboutP2: "Graduate of the NTI MEAN Stack program, specialized in creating end-to-end solutions using MongoDB, Express, Angular, and Node.js. I value clean architecture, high performance, and human-centered design.",
+    aboutP2: "Completed the NTI MEAN Stack program (3 months, 210 hours), with Medlink as the final project. Specialized in building end-to-end web applications using MongoDB, Express, Angular, and Node.js.",
     email: "hamza.ashraf1040@gmail.com",
     phone: "+20 1003985193",
     location: "Giza / Cairo, Egypt",
@@ -58,19 +70,21 @@ export const portfolioData = {
       linkedin: "https://www.linkedin.com/in/hamza-ashraf-761308399",
       email: "mailto:hamza.ashraf1040@gmail.com"
     },
-    stats: [
-      { label: "Projects Finished", value: "3+" },
-      { label: "Technologies", value: "8+" },
-      { label: "Continuous", value: "∞", suffix: "Learning" }
-    ],
+    availability: {
+      // TODO: Add expected graduation year for Al-Azhar University
+      education: "Faculty of Arabic Language, Al-Azhar University",
+      militaryService: "Postponed (student)",
+      openTo: "Internship / Junior Back-End & Full-Stack roles · Full-time or Part-time · Remote, Hybrid, or On-site (Cairo/Giza)"
+    },
     featureCards: [
       {
         title: "Development",
-        desc: "Angular, Node.js, Express, MongoDB & TypeScript for performant full-stack apps."
+        desc: "Angular, Node.js, Express, MongoDB & TypeScript. Focused on responsive architectures and clean code."
       },
       {
         title: "Continuous Learning",
-        desc: "Exploring AI Agents, Cloud architecture & scalable distributed backends."
+        // TODO: Replace with what you are actually learning now
+        desc: "[WHAT I AM ACTUALLY LEARNING NOW]"
       }
     ],
     focusBanner: {
@@ -85,36 +99,10 @@ export const portfolioData = {
       title: "Full-Stack Web Development (MEAN)",
       issuer: "National Telecommunication Institute (NTI)",
       year: "2026",
+      duration: "3 months · 210 hours (07/2026 – 10/2026)",
       skills: ["MongoDB", "Express.js", "Angular", "Node.js", "TypeScript", "REST APIs"],
-      description: "Intensive government-accredited diploma covering database architecture, scalable REST APIs, authentication, and single-page applications.",
+      description: "Intensive government-accredited program (3 months, 210 hours) covering database design, REST APIs, authentication, and single-page applications.",
       credentialUrl: "https://nti.sci.eg"
-    },
-    {
-      id: "cert-2",
-      title: "Front-End Web Development",
-      issuer: "Information Technology Institute (ITI)",
-      year: "2026",
-      skills: ["Angular", "JavaScript (ES6+)", "CSS", "Bootstrap", "REST APIs"],
-      description: "Professional track focused on responsive design, state management, component lifecycles, and modern front-end architectures.",
-      credentialUrl: "https://iti.gov.eg"
-    },
-    {
-      id: "cert-3",
-      title: "Generative AI and AI Agent",
-      issuer: "IBM SkillsBuild",
-      year: "2026",
-      skills: ["GenAI", "Prompt Engineering", "LLM Integration", "AI Agents"],
-      description: "Comprehensive study of modern AI agent architectures, prompt design, and integrating generative models into web apps.",
-      credentialUrl: "https://skillsbuild.org"
-    },
-    {
-      id: "cert-4",
-      title: "Generative AI Foundations",
-      issuer: "AWS Academy",
-      year: "2026",
-      skills: ["AWS Cloud", "Foundation Models", "Cloud Architecture"],
-      description: "Foundations of cloud deployment, serverless backends, and deploying machine learning pipelines on AWS infrastructure.",
-      credentialUrl: "https://aws.amazon.com/training/awsacademy/"
     }
   ],
 
@@ -124,87 +112,57 @@ export const portfolioData = {
       role: "Full-Stack MEAN Developer Trainee",
       organization: "National Telecommunication Institute (NTI), Egypt",
       location: "Giza, Egypt",
-      period: "08/2026 – 09/2026",
+      period: "07/2026 – 10/2026",
       bullets: [
-        "Architected end-to-end full-stack web applications using MongoDB, Express.js, Angular, Node.js, and TypeScript.",
-        "Built and secured RESTful APIs with JWT authentication, custom middleware, bcrypt hashing, and role-based access control.",
-        "Created scalable MongoDB database schemas with Mongoose indexing, population, and aggregation pipelines.",
-        "Engineered modular frontend SPA components with reactive forms, HTTP interceptors, and route guards."
+        "Built full-stack web applications using MongoDB, Express.js, Angular, Node.js, and TypeScript.",
+        "Implemented RESTful APIs with JWT authentication, custom middleware, bcrypt password hashing, and role-based access control (RBAC).",
+        "Worked with MongoDB database schemas using Mongoose indexing, population, and aggregation pipelines.",
+        "Built modular Angular SPA components with reactive forms, HTTP interceptors, and route guards."
       ],
       tags: ["MongoDB", "Express.js", "Angular", "Node.js", "TypeScript", "REST APIs"]
     },
     {
       index: "02",
-      role: "Front-End Developer Trainee",
-      organization: "Information Technology Institute (ITI), Egypt",
-      location: "Cairo, Egypt",
-      period: "07/2026 – 08/2026",
-      bullets: [
-        "Engineered responsive web interfaces using HTML5, CSS, JavaScript, and Angular.",
-        "Built and maintained a library of reusable UI components, cutting duplicate code across training projects.",
-        "Worked with API responses and JSON data to populate dynamic web interfaces, handling loading and error states for a smoother user experience.",
-        "Applied automated testing and code reviews to catch regressions and keep components reliable as the codebase grew.",
-        "Optimized layouts across mobile, tablet, and desktop breakpoints for consistent usability."
-      ],
-      tags: ["Angular", "JavaScript", "CSS", "APIs", "Responsive Design"]
-    },
-    {
-      index: "03",
       role: "Web Designer & Developer Trainee",
       organization: "National Telecommunication Institute (NTI), Egypt",
       location: "Cairo, Egypt",
+      // TODO: Confirm exact start and end dates for NTI Web Designer & Developer Trainee
       period: "06/2026 – 07/2026",
       bullets: [
-        "Designed and structured accessible web pages adhering to modern semantic HTML5 and CSS standards.",
-        "Implemented interactive UI behaviors with Vanilla JavaScript, DOM manipulations, and smooth transitions.",
-        "Practiced mobile-first responsive design principles, delivering clean cross-browser interfaces."
+        "Built accessible web pages using semantic HTML5 and CSS standards.",
+        "Implemented interactive UI behaviors with Vanilla JavaScript, DOM manipulation, and smooth transitions.",
+        "Practiced mobile-first responsive design principles across different screen sizes."
       ],
       tags: ["HTML5", "CSS", "JavaScript", "Responsive Design", "UI/UX"]
     }
   ],
 
+  // TODO: Add Swagger/OpenAPI, Jest, and Supertest (and a 'Testing' category) only after implementing them in Gym_Project_BackEnd
   skills: [
-    { name: "Angular", category: "Frontend", iconName: "SiAngular" },
-    { name: "TypeScript", category: "Frontend", iconName: "SiTypescript" },
-    { name: "JavaScript", category: "Frontend", iconName: "SiJavascript" },
-    { name: "Bootstrap", category: "Frontend", iconName: "SiBootstrap" },
-    { name: "HTML5", category: "Frontend", iconName: "SiHtml5" },
-    { name: "CSS", category: "Frontend", iconName: "SiCss" },
-    { name: "Node.js", category: "Backend", iconName: "SiNodedotjs" },
-    { name: "Express.js", category: "Backend", iconName: "SiExpress" },
-    { name: "REST APIs", category: "Backend", iconName: "TbApi" },
-    { name: "MongoDB", category: "Database", iconName: "SiMongodb" },
-    { name: "Mongoose", category: "Database", iconName: "SiMongoose" },
-    { name: "Git", category: "Tools", iconName: "SiGit" },
-    { name: "GitHub", category: "Tools", iconName: "SiGithub" },
-    { name: "Postman", category: "Tools", iconName: "SiPostman" },
-    { name: "Vite", category: "Tools", iconName: "SiVite" }
-  ],
+    { name: "Angular", category: "Frontend", iconName: "SiAngular", description: "SPAs & Reactive Forms" },
+    { name: "TypeScript", category: "Frontend", iconName: "SiTypescript", description: "Type-Safe Architecture" },
+    { name: "JavaScript", category: "Frontend", iconName: "SiJavascript", description: "ES6+ Modern Syntax" },
+    { name: "Bootstrap", category: "Frontend", iconName: "SiBootstrap", description: "Responsive Framework" },
+    { name: "HTML5", category: "Frontend", iconName: "SiHtml5", description: "Semantic Markup" },
+    { name: "CSS", category: "Frontend", iconName: "SiCss", description: "Flexbox, Grid & Animation" },
+    { name: "Node.js", category: "Backend", iconName: "SiNodedotjs", description: "Server-side Runtime" },
+    { name: "Express.js", category: "Backend", iconName: "SiExpress", description: "REST APIs & Middleware" },
+    { name: "REST APIs", category: "Backend", iconName: "TbApi", description: "Endpoints & JSON Data" },
+    { name: "MongoDB", category: "Database", iconName: "SiMongodb", description: "NoSQL & Mongoose ODM" },
+    { name: "Mongoose", category: "Database", iconName: "SiMongoose", description: "MongoDB ODM & Schemas" },
+    { name: "Git", category: "Tools", iconName: "SiGit", description: "Version Control" },
+    { name: "GitHub", category: "Tools", iconName: "SiGithub", description: "Collaboration & Repos" },
+    { name: "Postman", category: "Tools", iconName: "SiPostman", description: "API Testing & Docs" },
+    { name: "Vite", category: "Tools", iconName: "SiVite", description: "Lightning-fast Build Tool" }
+  ] as SkillItem[],
 
   projects: [
     {
-      id: "gym-backend",
-      index: "01",
-      title: "Gym Management System",
-      tagline: "Enterprise RESTful Backend & Admin API",
-      description: "A production-grade RESTful backend API for gym management. Handles member registration, recurring subscriptions, trainer scheduling, and customized workout tracking with robust JWT authentication and role-based permissions.",
-      tags: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "REST API"],
-      githubUrl: "https://github.com/Mo7amedTa7a/Gym_Project_BackEnd",
-      liveUrl: "https://github.com/Mo7amedTa7a/Gym_Project_BackEnd#api-endpoints",
-      image: "gym",
-      highlights: [
-        "Complete CRUD for members, plans, workouts & trainers",
-        "JWT Authentication & authorization middleware",
-        "Mongoose aggregation pipelines for gym analytics",
-        "Interactive error handling and data sanitation"
-      ],
-      category: "Backend"
-    },
-    {
       id: "medlink-app",
-      index: "02",
+      index: "01",
       title: "Medlink — Healthcare Platform",
       tagline: "Connected Patient & Doctor Appointment System",
+      badge: "Final Project — NTI MEAN",
       description: "A full-stack medical management web application connecting patients, doctors, and clinics. Features instant appointment booking, patient medical history records, and doctor schedule management with a clean, reassuring UI.",
       tags: ["Angular", "Node.js", "Express", "MongoDB", "TypeScript"],
       githubUrl: "https://github.com/AhmedMohammeFarouq/Medlink",
@@ -216,7 +174,39 @@ export const portfolioData = {
         "Secure health record management with encrypted storage",
         "Responsive, accessible patient portal"
       ],
-      category: "Full-Stack"
+      category: "Full-Stack",
+      details: {
+        problem: "TODO: Describe the problem Medlink solves.",
+        role: "TODO: Describe your specific role in the Medlink team.",
+        decision: "TODO: Describe a key technical decision you made and why.",
+        challenge: "TODO: Describe a challenge you faced and how you solved it."
+      }
+    },
+    {
+      id: "gym-backend",
+      index: "02",
+      title: "Gym Management System",
+      tagline: "RESTful Backend & Admin API",
+      description: "A RESTful backend API for gym management. Handles member registration, recurring subscriptions, trainer scheduling, and customized workout tracking with JWT authentication and role-based permissions.",
+      tags: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "REST API"],
+      githubUrl: "https://github.com/Mo7amedTa7a/Gym_Project_BackEnd",
+      // TODO: Replace /api-docs with the deployed Swagger URL once hosted
+      liveUrl: "/api-docs",
+      liveLabel: "API Docs",
+      image: "gym",
+      highlights: [
+        "Complete CRUD for members, plans, workouts & trainers",
+        "JWT Authentication & authorization middleware",
+        "Mongoose aggregation pipelines for gym analytics",
+        "Interactive error handling and data sanitation"
+      ],
+      category: "Backend",
+      details: {
+        problem: "TODO: Describe the problem the Gym Management API solves.",
+        role: "TODO: Describe your role in building this backend API.",
+        decision: "TODO: Describe a key technical decision (e.g., schema design, RBAC, aggregation) and why.",
+        challenge: "TODO: Describe a challenge you faced and how you solved it."
+      }
     },
     {
       id: "event-management",
@@ -234,7 +224,13 @@ export const portfolioData = {
         "User ticket dashboard with QR code verification",
         "Role-based access for organizers and attendees"
       ],
-      category: "Full-Stack"
+      category: "Full-Stack",
+      details: {
+        problem: "TODO: Describe the problem the Event Management platform solves.",
+        role: "TODO: Describe your role in building this project.",
+        decision: "TODO: Describe a key technical decision you made and why.",
+        challenge: "TODO: Describe a challenge you faced and how you solved it."
+      }
     }
-  ]
+  ] as Project[]
 };

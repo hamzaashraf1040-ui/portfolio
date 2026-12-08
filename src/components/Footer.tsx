@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
-    { id: 'experience', label: 'Experience' },
+    { id: 'experience', label: 'Training & Internships' },
     { id: 'certifications', label: 'Certifications' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },

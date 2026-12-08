@@ -14,13 +14,13 @@ export const Experience: React.FC = () => {
         {/* Centered Eyebrow, Heading, Subtitle */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-sans uppercase tracking-[0.08em] text-gray-500 font-semibold block mb-3">
-            PROFESSIONAL EXPERIENCE
+            TRAINING & INTERNSHIPS
           </span>
           <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 mb-4">
-            My <span className="text-gray-400">Experience.</span>
+            Training & <span className="text-gray-400">Internships.</span>
           </h2>
           <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed">
-            My professional journey through full-stack engineering, front-end development, and modern responsive UI design.
+            Hands-on training programs in full-stack MEAN development, REST APIs, and responsive front-end design.
           </p>
         </div>
 
