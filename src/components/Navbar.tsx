@@ -52,10 +52,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             className="flex items-center gap-1 group text-left focus:outline-none"
             aria-label="Back to top"
           >
-            <span className="font-serif italic text-2xl text-white tracking-wide group-hover:opacity-90 transition-opacity">
+            <span className="font-heading font-semibold text-2xl text-white tracking-wide group-hover:opacity-90 transition-opacity">
               {portfolioData.personal.name.split(' ')[0]}
             </span>
-            <span className="font-serif italic text-2xl text-white tracking-wide group-hover:opacity-90 transition-colors tracking-wide">
+            <span className="font-heading font-semibold text-2xl text-white tracking-wide group-hover:opacity-90 transition-colors">
               .dev
             </span>
           </button>
@@ -69,9 +69,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className={`hidden md:inline-flex text-[11px] lg:text-xs font-medium px-3 py-1.5 rounded-full transition-all duration-250 focus:outline-none ${
+                  className={`hidden md:inline-flex font-heading text-[11px] lg:text-xs font-semibold px-3 py-1.5 rounded-full transition-all duration-250 focus:outline-none ${
                     isActive
-                      ? 'bg-white text-black font-semibold shadow-sm scale-105'
+                      ? 'bg-white text-black shadow-sm scale-105'
                       : 'text-gray-300 hover:text-white hover:bg-white/10'
                   }`}
                 >

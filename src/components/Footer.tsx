@@ -29,10 +29,10 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-5 flex flex-col gap-6">
             {/* Logo */}
             <div className="flex items-baseline gap-0.5">
-              <span className="font-serif text-3xl font-semibold text-white tracking-tight">
+              <span className="font-heading text-3xl font-semibold text-white tracking-tight">
                 {portfolioData.personal.name.split(' ')[0]}
               </span>
-              <span className="font-serif italic text-3xl text-gray-400 tracking-wide">
+              <span className="font-heading font-semibold text-3xl text-gray-400 tracking-wide">
                 .dev
               </span>
             </div>
@@ -80,7 +80,7 @@ export const Footer: React.FC = () => {
                 <li key={item.id}>
                   <button
                     onClick={() => scrollTo(item.id)}
-                    className="text-sm text-gray-400 hover:text-white transition-colors focus:outline-none group flex items-center gap-1.5"
+                    className="font-heading font-semibold text-sm text-gray-400 hover:text-white transition-colors focus:outline-none group flex items-center gap-1.5"
                   >
                     <span className="w-3 h-px bg-gray-600 group-hover:w-5 group-hover:bg-white transition-all duration-200" />
                     {item.label}

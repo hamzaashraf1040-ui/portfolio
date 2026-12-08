@@ -122,7 +122,7 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Two-tone Heading */}
-        <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 mb-14">
+        <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.02em] text-neutral-900 mb-14">
           Let's work <span className="text-gray-400">together.</span>
         </h2>
 
@@ -130,7 +130,7 @@ export const Contact: React.FC = () => {
           {/* ── Left: Info + Socials ── */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="font-serif text-base sm:text-lg text-gray-600 font-light leading-relaxed mb-8">
+              <p className="font-body text-base sm:text-lg text-gray-600 font-normal leading-relaxed mb-8">
                 Have a project in mind, an opportunity, or just want to say hello? I'd love to hear from you.
               </p>
 
@@ -322,7 +322,7 @@ export const Contact: React.FC = () => {
                     <button
                       type="submit"
                       disabled={status === 'sending'}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-neutral-900 hover:bg-black text-white text-xs font-semibold tracking-wide uppercase shadow-md transition-all duration-300 hover:ring-2 hover:ring-black/20 disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-neutral-900 hover:bg-black text-white font-heading text-xs font-semibold tracking-wide uppercase shadow-md transition-all duration-300 hover:ring-2 hover:ring-black/20 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {status === 'sending' ? (
                         <>

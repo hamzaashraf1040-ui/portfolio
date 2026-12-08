@@ -7,9 +7,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans:  ['"DM Sans"', 'system-ui', 'sans-serif'],
-        mono:  ['"JetBrains Mono"', 'monospace'],
+        heading: ['var(--font-heading)'],
+        body: ['var(--font-body)'],
+        serif: ['var(--font-heading)'],
+        sans: ['var(--font-body)'],
+        mono: ['var(--font-body)'],
       },
       colors: {
         brand: {

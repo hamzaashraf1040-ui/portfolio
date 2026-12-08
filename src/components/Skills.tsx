@@ -58,10 +58,10 @@ export const Skills: React.FC = () => {
             <span className="text-xs font-sans uppercase tracking-[0.08em] text-gray-500 font-semibold block mb-3">
               MY SKILLS
             </span>
-            <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 leading-tight mb-4">
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.02em] text-neutral-900 leading-tight mb-4">
               Tools I use to <span className="text-gray-400">build.</span>
             </h2>
-            <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed max-w-xl">
+            <p className="font-body text-sm sm:text-base text-gray-500 font-normal leading-relaxed max-w-xl">
               A collection of technologies and tools I use to create responsive, modern and user-friendly web applications across the full stack.
             </p>
           </div>
@@ -103,10 +103,10 @@ export const Skills: React.FC = () => {
 
                 {/* Bottom Row: Name + Small Descriptor */}
                 <div>
-                  <h3 className="font-serif font-bold text-base sm:text-lg text-neutral-900 group-hover:text-black transition-colors leading-tight mb-1">
+                  <h3 className="font-heading font-semibold text-base sm:text-lg text-neutral-900 group-hover:text-black transition-colors leading-tight mb-1">
                     {tech.name}
                   </h3>
-                  <p className="font-serif text-xs text-gray-500 font-light">
+                  <p className="font-body text-xs text-gray-500 font-normal">
                     {tech.description}
                   </p>
                 </div>

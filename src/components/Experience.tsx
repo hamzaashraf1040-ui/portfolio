@@ -16,10 +16,10 @@ export const Experience: React.FC = () => {
           <span className="text-xs font-sans uppercase tracking-[0.08em] text-gray-500 font-semibold block mb-3">
             TRAINING & INTERNSHIPS
           </span>
-          <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 mb-4">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.02em] text-neutral-900 mb-4">
             Training & <span className="text-gray-400">Internships.</span>
           </h2>
-          <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed">
+          <p className="font-body text-sm sm:text-base text-gray-500 font-normal leading-relaxed">
             Hands-on training programs in full-stack MEAN development, REST APIs, and responsive front-end design.
           </p>
         </div>
@@ -62,17 +62,17 @@ export const Experience: React.FC = () => {
                           <Briefcase className="w-3.5 h-3.5 text-gray-400" />
                           {item.organization}
                         </span>
-                        <h3 className="font-sans font-bold text-lg sm:text-xl text-neutral-900 leading-snug">
+                        <h3 className="font-heading font-semibold text-lg sm:text-xl text-neutral-900 leading-snug">
                           {item.role}
                         </h3>
                       </div>
-                      <span className="font-sans text-xl sm:text-2xl font-bold text-gray-200 group-hover:text-gray-300 transition-colors shrink-0">
+                      <span className="font-heading text-xl sm:text-2xl font-bold text-gray-200 group-hover:text-gray-300 transition-colors shrink-0">
                         {item.index}
                       </span>
                     </div>
 
                     {/* Bullet List */}
-                    <ul className="space-y-2.5 mb-6 text-gray-600 font-serif font-light text-xs sm:text-sm leading-relaxed">
+                    <ul className="space-y-2.5 mb-6 text-gray-600 font-body font-normal text-xs sm:text-sm leading-relaxed">
                       {item.bullets.map((bullet, bIdx) => (
                         <li key={bIdx} className="flex items-start gap-2.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 shrink-0 group-hover:bg-black transition-colors" />

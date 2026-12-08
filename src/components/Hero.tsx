@@ -61,23 +61,23 @@ export const Hero: React.FC = () => {
         <div className="lg:col-span-7 flex flex-col items-start text-left">
           {/* Eyebrow / Greeting */}
           <div className="hero-eyebrow mb-4">
-            <span className="text-sm uppercase tracking-widest text-gray-400 font-serif italic">
+            <span className="text-sm uppercase tracking-widest text-gray-400 font-body">
               {portfolioData.personal.heroGreeting}
             </span>
           </div>
 
           {/* Large Name — gradient shimmer */}
-          <h1 className="hero-name font-sans font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[1.1] mb-3">
+          <h1 className="hero-name font-heading font-bold text-4xl sm:text-6xl lg:text-7xl leading-[1.1] tracking-[-0.02em] mb-3">
             <span className="gradient-text">{portfolioData.personal.name}</span>
           </h1>
 
           {/* Subtitle / Role */}
-          <h2 className="hero-role font-sans text-xl sm:text-2xl text-gray-300 font-light tracking-wide mb-6">
+          <h2 className="hero-role font-heading font-semibold text-xl sm:text-2xl text-gray-300 tracking-wide mb-6">
             {portfolioData.personal.role}
           </h2>
 
           {/* Short Description */}
-          <p className="hero-bio text-sm sm:text-base text-gray-400 font-light leading-relaxed max-w-xl mb-8">
+          <p className="hero-bio font-body text-sm sm:text-base text-gray-400 font-normal leading-relaxed max-w-xl mb-8">
             {portfolioData.personal.heroBio}
           </p>
 
@@ -85,7 +85,7 @@ export const Hero: React.FC = () => {
           <div className="hero-btns flex flex-wrap items-center gap-4 mb-10">
             <button
               onClick={() => scrollTo('projects')}
-              className="btn-ripple group inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-black font-semibold text-sm transition-all duration-300 hover:bg-black hover:text-white hover:ring-2 hover:ring-white/40 shadow-lg"
+              className="btn-ripple group inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-black font-heading font-semibold text-sm transition-all duration-300 hover:bg-black hover:text-white hover:ring-2 hover:ring-white/40 shadow-lg"
             >
               <span>View Projects</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5" />
@@ -93,7 +93,7 @@ export const Hero: React.FC = () => {
 
             <button
               onClick={handleDownloadCV}
-              className="btn-ripple inline-flex items-center gap-2 px-7 py-3 rounded-full border border-white/30 text-white font-medium text-sm bg-white/5 hover:bg-white/15 hover:border-white transition-all duration-300 backdrop-blur-sm"
+              className="btn-ripple inline-flex items-center gap-2 px-7 py-3 rounded-full border border-white/30 text-white font-heading font-semibold text-sm bg-white/5 hover:bg-white/15 hover:border-white transition-all duration-300 backdrop-blur-sm"
             >
               <Download className="w-4 h-4" />
               <span>Download CV</span>

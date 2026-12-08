@@ -18,10 +18,10 @@ export const Certifications: React.FC = () => {
             <span className="text-xs font-sans uppercase tracking-[0.08em] text-gray-400 font-semibold mb-3">
               Certifications
             </span>
-            <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 leading-tight mb-4">
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.02em] text-neutral-900 leading-tight mb-4">
               Learning that <span className="text-gray-400">builds.</span>
             </h2>
-            <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed max-w-sm mb-6">
+            <p className="font-body text-sm sm:text-base text-gray-500 font-normal leading-relaxed max-w-sm mb-6">
               Professional training and accredited certifications that support my full-stack, back-end development, and modern engineering practices.
             </p>
             {/* Divider */}
@@ -55,14 +55,14 @@ export const Certifications: React.FC = () => {
 
                   {/* Body */}
                   <div className="flex-1">
-                    <h3 className="font-sans font-semibold text-sm text-neutral-900 mb-1 leading-snug">
+                    <h3 className="font-heading font-semibold text-sm text-neutral-900 mb-1 leading-snug">
                       {cert.title}
                     </h3>
-                    <p className="text-xs text-gray-400 mb-2">
+                    <p className="font-body text-xs text-gray-400 mb-2">
                       {cert.issuer}
                     </p>
                     {cert.duration && (
-                      <p className="text-[11px] font-mono text-gray-500 mb-4">
+                      <p className="text-[11px] font-body text-gray-500 mb-4">
                         {cert.duration}
                       </p>
                     )}
@@ -70,7 +70,7 @@ export const Certifications: React.FC = () => {
 
                   {/* Footer */}
                   <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-xs font-sans text-neutral-700 font-medium group-hover:text-black transition-colors">
+                    <span className="text-xs font-heading text-neutral-700 font-semibold group-hover:text-black transition-colors">
                       View Certificate
                     </span>
                     <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />

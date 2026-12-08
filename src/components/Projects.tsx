@@ -217,10 +217,10 @@ export const Projects: React.FC = () => {
           <span className="text-xs font-sans uppercase tracking-[0.08em] text-gray-500 font-semibold block mb-3">
             MY WORK
           </span>
-          <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neutral-900 leading-tight mb-4">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.02em] text-neutral-900 leading-tight mb-4">
             Selected <span className="text-gray-400">Projects.</span>
           </h2>
-          <p className="font-serif text-sm sm:text-base text-gray-500 font-light leading-relaxed">
+          <p className="font-body text-sm sm:text-base text-gray-500 font-normal leading-relaxed">
             A selection of applications and APIs I've built while exploring modern technologies, secure databases, and responsive UI development.
           </p>
         </div>
@@ -293,15 +293,15 @@ export const Projects: React.FC = () => {
                       )}
                     </div>
 
-                    <h3 className="font-serif font-bold text-2xl sm:text-3xl text-neutral-900 mb-2 leading-tight">
+                    <h3 className="font-heading font-semibold text-2xl sm:text-3xl text-neutral-900 mb-2 leading-tight">
                       {project.title}
                     </h3>
 
-                    <p className="text-xs font-mono text-neutral-600 mb-3 font-medium">
+                    <p className="text-xs font-body text-neutral-600 mb-3 font-medium">
                       {project.tagline}
                     </p>
 
-                    <p className="font-serif text-sm text-gray-500 font-light leading-relaxed mb-4">
+                    <p className="font-body text-sm text-gray-500 font-normal leading-relaxed mb-4">
                       {project.description}
                     </p>
 
@@ -310,7 +310,7 @@ export const Projects: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => toggleDetails(project.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-700 hover:text-black transition-colors py-1 focus:outline-none"
+                        className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-neutral-700 hover:text-black transition-colors py-1 focus:outline-none"
                         aria-expanded={!!openDetails[project.id]}
                       >
                         <span>Details</span>
@@ -322,21 +322,21 @@ export const Projects: React.FC = () => {
                       </button>
 
                       {openDetails[project.id] && (
-                        <div className="mt-2 p-4 rounded-xl bg-gray-50 border border-gray-200/80 space-y-2 text-xs font-serif text-gray-600 leading-relaxed">
+                        <div className="mt-2 p-4 rounded-xl bg-gray-50 border border-gray-200/80 space-y-2 text-xs font-body text-gray-600 leading-relaxed">
                           <div>
-                            <span className="font-sans font-semibold text-neutral-900">Problem: </span>
+                            <span className="font-medium text-neutral-900">Problem: </span>
                             <span>{project.details.problem}</span>
                           </div>
                           <div>
-                            <span className="font-sans font-semibold text-neutral-900">My role: </span>
+                            <span className="font-medium text-neutral-900">My role: </span>
                             <span>{project.details.role}</span>
                           </div>
                           <div>
-                            <span className="font-sans font-semibold text-neutral-900">Key technical decision: </span>
+                            <span className="font-medium text-neutral-900">Key technical decision: </span>
                             <span>{project.details.decision}</span>
                           </div>
                           <div>
-                            <span className="font-sans font-semibold text-neutral-900">Challenge & solution: </span>
+                            <span className="font-medium text-neutral-900">Challenge & solution: </span>
                             <span>{project.details.challenge}</span>
                           </div>
                         </div>
@@ -346,7 +346,7 @@ export const Projects: React.FC = () => {
                     {/* Highlights */}
                     <div className="space-y-1.5 mb-6">
                       {project.highlights.slice(0, 3).map((item, hIdx) => (
-                        <div key={hIdx} className="flex items-center gap-2 text-xs font-serif text-gray-600">
+                        <div key={hIdx} className="flex items-center gap-2 text-xs font-body text-gray-600">
                           <CheckCircle2 className="w-3.5 h-3.5 text-neutral-800 shrink-0" />
                           <span>{item}</span>
                         </div>
@@ -358,7 +358,7 @@ export const Projects: React.FC = () => {
                       {project.tags.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-[11px] font-mono px-3 py-1 rounded-full bg-gray-100 text-gray-700 border border-gray-200/50"
+                          className="text-[11px] font-body px-3 py-1 rounded-full bg-gray-100 text-gray-700 border border-gray-200/50"
                         >
                           {tag}
                         </span>
@@ -371,7 +371,7 @@ export const Projects: React.FC = () => {
                         href={project.liveUrl || project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-900 text-white text-xs font-semibold hover:bg-black transition-all hover:ring-2 hover:ring-black/20"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-900 text-white font-heading text-xs font-semibold hover:bg-black transition-all hover:ring-2 hover:ring-black/20"
                       >
                         <span>{project.liveLabel || 'Live Demo'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -381,7 +381,7 @@ export const Projects: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 text-neutral-800 text-xs font-medium hover:bg-gray-100 transition-colors"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 text-neutral-800 font-heading text-xs font-semibold hover:bg-gray-100 transition-colors"
                       >
                         <FaGithub className="w-3.5 h-3.5" />
                         <span>Source Code</span>
