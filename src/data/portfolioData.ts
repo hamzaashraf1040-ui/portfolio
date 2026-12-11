@@ -114,8 +114,7 @@ export const portfolioData = {
       verificationCode: "xum42BEHhS",
       skills: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
       description: "Online course covering RESTful web services architecture with Node.js, Express, and MongoDB.",
-      // TODO: Add Mahara-Tech Node.js certificate link
-      credentialUrl: ""
+      credentialUrl: "https://maharatech.gov.eg/mod/customcert/verify_certificate.php?code=xum42BEHhS&qrcode=1"
     }
   ],
 

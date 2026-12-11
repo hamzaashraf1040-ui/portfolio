@@ -62,25 +62,26 @@ export const Certifications: React.FC = () => {
                       {cert.issuer}
                     </p>
                     {cert.duration && (
-                      <p className="text-[11px] font-body text-gray-500 mb-1">
+                      <p className="text-[11px] font-body text-gray-500 mb-4">
                         {cert.duration}
-                      </p>
-                    )}
-                    {cert.verificationCode && (
-                      <p className="text-[11px] font-body text-gray-400 mb-4">
-                        Verification code: {cert.verificationCode}
                       </p>
                     )}
                   </div>
 
                   {/* Footer */}
                   {cert.credentialUrl && (
-                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="pt-3 border-t border-gray-100 flex items-center justify-between"
+                    >
                       <span className="text-xs font-heading text-neutral-700 font-semibold group-hover:text-black transition-colors">
                         View Certificate
                       </span>
                       <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                    </div>
+                    </a>
                   )}
                 </div>
               ))}
@@ -181,7 +182,7 @@ export const Certifications: React.FC = () => {
                 <a
                   href={selectedCert.credentialUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-900 text-white text-xs font-medium hover:bg-black transition-colors"
                 >
                   <span>Visit Issuer</span>
