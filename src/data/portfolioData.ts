@@ -28,6 +28,7 @@ export interface Certification {
   issuer: string;
   year: string;
   duration?: string;
+  verificationCode?: string;
   credentialUrl?: string;
   skills: string[];
   description: string;
@@ -103,6 +104,18 @@ export const portfolioData = {
       skills: ["MongoDB", "Express.js", "Angular", "Node.js", "TypeScript", "REST APIs"],
       description: "Intensive government-accredited program (3 months, 210 hours) covering database design, REST APIs, authentication, and single-page applications.",
       credentialUrl: "https://nti.sci.eg"
+    },
+    {
+      id: "cert-2",
+      title: "The Complete Node.js Course (RESTful Web Services with Node.js, Express, and MongoDB)",
+      issuer: "Mahara-Tech (ITI Platform)",
+      year: "2026",
+      duration: "8 hours · Completed 11 Dec 2026",
+      verificationCode: "xum42BEHhS",
+      skills: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
+      description: "Online course covering RESTful web services architecture with Node.js, Express, and MongoDB.",
+      // TODO: Add Mahara-Tech Node.js certificate link
+      credentialUrl: ""
     }
   ],
 

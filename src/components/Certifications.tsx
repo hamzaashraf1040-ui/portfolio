@@ -62,19 +62,26 @@ export const Certifications: React.FC = () => {
                       {cert.issuer}
                     </p>
                     {cert.duration && (
-                      <p className="text-[11px] font-body text-gray-500 mb-4">
+                      <p className="text-[11px] font-body text-gray-500 mb-1">
                         {cert.duration}
+                      </p>
+                    )}
+                    {cert.verificationCode && (
+                      <p className="text-[11px] font-body text-gray-400 mb-4">
+                        Verification code: {cert.verificationCode}
                       </p>
                     )}
                   </div>
 
                   {/* Footer */}
-                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
-                    <span className="text-xs font-heading text-neutral-700 font-semibold group-hover:text-black transition-colors">
-                      View Certificate
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                  </div>
+                  {cert.credentialUrl && (
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
+                      <span className="text-xs font-heading text-neutral-700 font-semibold group-hover:text-black transition-colors">
+                        View Certificate
+                      </span>
+                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -140,8 +147,13 @@ export const Certifications: React.FC = () => {
                 ISSUED BY: <span className="text-neutral-900 font-semibold">{selectedCert.issuer}</span>
               </p>
               {selectedCert.duration && (
-                <p className="text-xs font-mono text-gray-500 mb-2">
+                <p className="text-xs font-mono text-gray-500 mb-1">
                   DURATION: <span className="text-neutral-900 font-semibold">{selectedCert.duration}</span>
+                </p>
+              )}
+              {selectedCert.verificationCode && (
+                <p className="text-xs font-mono text-gray-500 mb-2">
+                  VERIFICATION CODE: <span className="text-neutral-900 font-semibold">{selectedCert.verificationCode}</span>
                 </p>
               )}
               <p className="font-serif text-sm text-gray-600 font-light leading-relaxed mb-4">
@@ -165,15 +177,17 @@ export const Certifications: React.FC = () => {
 
             <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
               <span className="text-xs text-gray-400 font-mono">Official Certification Record</span>
-              <a
-                href={selectedCert.credentialUrl || '#'}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-900 text-white text-xs font-medium hover:bg-black transition-colors"
-              >
-                <span>Visit Issuer</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              {selectedCert.credentialUrl && (
+                <a
+                  href={selectedCert.credentialUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-900 text-white text-xs font-medium hover:bg-black transition-colors"
+                >
+                  <span>Visit Issuer</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </div>
